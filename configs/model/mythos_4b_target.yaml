@@ -1,0 +1,40 @@
+# Mythos 4B Target Tier
+# Ambitious upper bound for this repo. Intended for quantized local inference and PEFT post-training,
+# not naive full dense training from scratch on a single MacBook.
+# NOTE: actual parameter count must be measured; this is an architectural target config.
+
+model:
+  name: mythos_4b_target
+  device: auto
+  dtype: float16
+
+  mythos:
+    vocab_size: 32000
+    dim: 3584
+    n_heads: 28
+    n_kv_heads: 7
+    max_seq_len: 4096
+    max_loop_iters: 20
+    prelude_layers: 2
+    coda_layers: 2
+    attn_type: mla
+    kv_lora_rank: 448
+    q_lora_rank: 896
+    qk_rope_head_dim: 32
+    qk_nope_head_dim: 112
+    v_head_dim: 112
+    n_experts: 48
+    n_shared_experts: 2
+    n_experts_per_tok: 2
+    expert_dim: 448
+    lora_rank: 8
+    act_threshold: 0.99
+    rope_theta: 500000.0
+
+  heads:
+    action: { enabled: true, num_actions: 32 }
+    value: { enabled: true }
+    world_state: { enabled: true, latent_dim: 128 }
+    hypothesis: { enabled: true, num_hypotheses: 8 }
+    stop: { enabled: true }
+    patch_score: { enabled: true }

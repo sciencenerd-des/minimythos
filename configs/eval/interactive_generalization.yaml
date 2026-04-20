@@ -1,0 +1,39 @@
+eval:
+  name: interactive_generalization_suite
+  seed: 42
+
+  benchmarks:
+    - type: gymnasium
+      env_id: CartPole-v1
+      num_episodes: 50
+      max_steps: 500
+    - type: minigrid
+      env_id: MiniGrid-DoorKey-8x8-v0
+      num_episodes: 50
+      max_steps: 300
+    - type: babyai
+      env_id: BabyAI-GoToRedBallGrey-v0
+      num_episodes: 50
+      max_steps: 300
+    - type: crafter
+      num_episodes: 20
+      max_steps: 1000
+    - type: procgen
+      env_name: coinrun
+      num_episodes: 50
+      max_steps: 1000
+    - type: textworld
+      game_file: data/raw/textworld/sample.ulx
+      num_episodes: 10
+      max_steps: 100
+
+  metrics:
+    - solve_rate
+    - action_efficiency
+    - sample_efficiency
+    - held_out_generalization
+    - obstruction_recovery_rate
+
+  report:
+    output_dir: data/artifacts/reports
+    format: json

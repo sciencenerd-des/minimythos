@@ -1,0 +1,29 @@
+# Toy Grid Environment Configuration
+env:
+  type: toy_grid
+  name: simple_grid
+
+  grid:
+    width: 10
+    height: 10
+    num_obstacles: 5
+    num_goals: 1
+    random_seed: 42
+
+  agent:
+    max_steps: 200
+    actions:
+      - up
+      - down
+      - left
+      - right
+
+  rewards:
+    goal_reached: 1.0
+    step_penalty: -0.01
+    wall_collision: -0.1
+    timeout: 0.0
+
+  episodes:
+    train: 100
+    eval: 20

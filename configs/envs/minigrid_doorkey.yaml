@@ -1,0 +1,7 @@
+env:
+  type: minigrid
+  env_id: MiniGrid-DoorKey-8x8-v0
+  family: grid_reasoning
+  seed: 42
+  max_steps: 300
+  notes: Partial observability, memory, key-door dependency chain.

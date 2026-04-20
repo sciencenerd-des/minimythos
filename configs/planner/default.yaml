@@ -1,0 +1,26 @@
+# Planner Configuration
+planner:
+  type: beam_search            # beam_search | mcts
+
+  beam_search:
+    beam_width: 5
+    max_depth: 10
+    temperature: 1.0
+
+  mcts:
+    num_simulations: 100
+    exploration_constant: 1.414
+    max_depth: 15
+    rollout_policy: random      # random | greedy | learned
+
+  stop_controller:
+    min_confidence: 0.3
+    max_no_progress: 3
+    replan_threshold: 0.5       # world model mismatch threshold
+
+  policy:
+    temperature: 1.0
+    top_k: 10
+
+  value:
+    discount_factor: 0.99

@@ -1,0 +1,7 @@
+env:
+  type: textworld
+  family: text_interaction
+  seed: 42
+  game_file: data/raw/textworld/sample.ulx
+  max_episode_steps: 100
+  notes: Text-based interactive reasoning and plan execution.

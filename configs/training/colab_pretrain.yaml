@@ -1,0 +1,41 @@
+training:
+  pipeline: pretrain
+  seed: 42
+
+  data:
+    train_manifest: data/processed/pretrain_manifest.jsonl
+    val_manifest: data/processed/pretrain_val_manifest.jsonl
+    max_samples: 10000
+
+  optimization:
+    learning_rate: 1.0e-4
+    weight_decay: 0.01
+    batch_size: 1
+    gradient_accumulation_steps: 32
+    max_grad_norm: 1.0
+    scheduler: cosine
+    warmup_steps: 50
+    max_epochs: 1
+
+  loops:
+    n_loops_train: 8
+    n_loops_eval: 8
+
+  adapter:
+    enabled: true
+    method: lora
+    rank: 8
+    alpha: 16.0
+    target_modules:
+      - "q_proj"
+      - "v_proj"
+
+  checkpointing:
+    save_every_steps: 200
+    keep_last_n: 2
+    eval_before_save: true
+
+  logging:
+    log_every_steps: 5
+    eval_every_steps: 100
+    artifact_dir: data/artifacts

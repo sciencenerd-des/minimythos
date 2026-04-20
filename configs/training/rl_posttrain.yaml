@@ -1,0 +1,77 @@
+training:
+  pipeline: rl_posttrain
+  seed: 42
+
+  data:
+    train_manifest: data/trajectories/rl_train_manifest.jsonl
+    val_manifest: data/processed/rl_val_manifest.jsonl
+    max_samples: null
+
+  optimization:
+    learning_rate: 5.0e-5
+    weight_decay: 0.01
+    batch_size: 2
+    gradient_accumulation_steps: 16
+    max_grad_norm: 1.0
+    scheduler: cosine
+    warmup_steps: 200
+    max_epochs: 1
+
+  loops:
+    n_loops_train: 8
+    n_loops_eval: 12
+
+  adapter:
+    enabled: true
+    method: lora
+    rank: 16
+    alpha: 32.0
+    target_modules:
+      - wq
+      - wk
+      - wv
+      - wo
+      - q_down
+      - kv_down
+      - kv_up
+      - gate
+      - up
+      - down
+
+  checkpointing:
+    save_every_steps: 250
+    keep_last_n: 5
+    eval_before_save: true
+
+  logging:
+    log_every_steps: 5
+    eval_every_steps: 100
+    artifact_dir: data/artifacts
+
+  rl:
+    algorithm: grpo
+    advantage_estimator: generalized
+    kl_coeff: 0.02
+    clip_range: 0.2
+    entropy_coeff: 0.001
+    value_loss_coeff: 0.5
+    rollout_batch_size: 8
+    replay_mix_ratio: 0.3
+    environment_curriculum:
+      - type: toy_grid
+        kwargs:
+          width: 8
+          height: 8
+          num_obstacles: 4
+          seed: 42
+      - type: gymnasium
+        env_id: CartPole-v1
+      - type: minigrid
+        env_id: MiniGrid-DoorKey-8x8-v0
+      - type: babyai
+        env_id: BabyAI-GoToRedBallGrey-v0
+      - crafter
+      - type: procgen
+        env_name: coinrun
+      - type: textworld
+        game_file: data/raw/textworld/sample.ulx

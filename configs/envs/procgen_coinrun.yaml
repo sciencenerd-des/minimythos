@@ -1,0 +1,9 @@
+env:
+  type: procgen
+  env_name: coinrun
+  family: procedural_generalization
+  seed: 42
+  start_level: 0
+  num_levels: 200
+  max_steps: 1000
+  notes: Train/test generalization via procedural levels.

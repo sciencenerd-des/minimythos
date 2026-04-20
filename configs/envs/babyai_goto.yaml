@@ -1,0 +1,7 @@
+env:
+  type: babyai
+  env_id: BabyAI-GoToRedBallGrey-v0
+  family: instruction_following
+  seed: 42
+  max_steps: 300
+  notes: Language-conditioned navigation and grounding.

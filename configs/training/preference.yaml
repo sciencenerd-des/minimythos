@@ -1,0 +1,39 @@
+training:
+  pipeline: preference
+  seed: 42
+
+  data:
+    train_manifest: data/processed/preference_manifest.jsonl
+    val_manifest: data/processed/preference_val_manifest.jsonl
+    max_samples: null
+
+  optimization:
+    learning_rate: 5.0e-5
+    weight_decay: 0.01
+    batch_size: 2
+    gradient_accumulation_steps: 8
+    max_grad_norm: 1.0
+    scheduler: cosine
+    warmup_steps: 50
+    max_epochs: 2
+
+  loops:
+    n_loops_train: 4
+    n_loops_eval: 8
+
+  adapter:
+    enabled: true
+    method: lora
+    rank: 8
+    alpha: 16.0
+    target_modules: ["wq", "wv", "wo"]
+
+  checkpointing:
+    save_every_steps: 250
+    keep_last_n: 3
+    eval_before_save: true
+
+  logging:
+    log_every_steps: 5
+    eval_every_steps: 100
+    artifact_dir: data/artifacts

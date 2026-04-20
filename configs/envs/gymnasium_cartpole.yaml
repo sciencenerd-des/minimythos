@@ -1,0 +1,7 @@
+env:
+  type: gymnasium
+  env_id: CartPole-v1
+  family: classic_control
+  seed: 42
+  max_steps: 500
+  notes: Baseline control benchmark for sanity checks and RL loop smoke tests.

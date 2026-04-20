@@ -1,0 +1,7 @@
+env:
+  type: nethack
+  env_id: NetHackScore-v0
+  family: hard_exploration
+  seed: 42
+  max_steps: 5000
+  notes: Optional hard benchmark; not default for local iteration.

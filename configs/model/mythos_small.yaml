@@ -1,0 +1,42 @@
+# Mythos Small — Small config for development and debugging
+# ~500K parameters, runs on CPU/MPS
+
+model:
+  name: mythos_small
+  device: auto
+  dtype: float32
+
+  mythos:
+    vocab_size: 1000
+    dim: 256
+    n_heads: 8
+    n_kv_heads: 4
+    max_seq_len: 512
+    max_loop_iters: 4
+    prelude_layers: 1
+    coda_layers: 1
+    attn_type: gqa
+    n_experts: 8
+    n_shared_experts: 1
+    n_experts_per_tok: 2
+    expert_dim: 64
+    lora_rank: 8
+    act_threshold: 0.99
+    rope_theta: 50000.0
+
+  heads:
+    action:
+      enabled: true
+      num_actions: 10
+    value:
+      enabled: true
+    world_state:
+      enabled: false
+      latent_dim: 64
+    hypothesis:
+      enabled: false
+      num_hypotheses: 5
+    stop:
+      enabled: true
+    patch_score:
+      enabled: false

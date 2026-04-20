@@ -1,0 +1,47 @@
+# Mythos Medium — MLA-based config for research
+# ~2M parameters, optimized for Apple Silicon MPS
+
+model:
+  name: mythos_medium
+  device: auto
+  dtype: float16
+
+  mythos:
+    vocab_size: 32000
+    dim: 512
+    n_heads: 8
+    n_kv_heads: 8
+    max_seq_len: 2048
+    max_loop_iters: 8
+    prelude_layers: 2
+    coda_layers: 2
+    attn_type: mla
+    kv_lora_rank: 64
+    q_lora_rank: 128
+    qk_rope_head_dim: 16
+    qk_nope_head_dim: 32
+    v_head_dim: 32
+    n_experts: 16
+    n_shared_experts: 2
+    n_experts_per_tok: 2
+    expert_dim: 128
+    lora_rank: 8
+    act_threshold: 0.99
+    rope_theta: 500000.0
+
+  heads:
+    action:
+      enabled: true
+      num_actions: 20
+    value:
+      enabled: true
+    world_state:
+      enabled: true
+      latent_dim: 64
+    hypothesis:
+      enabled: true
+      num_hypotheses: 5
+    stop:
+      enabled: true
+    patch_score:
+      enabled: true

@@ -1,0 +1,28 @@
+# Memory System Configuration
+memory:
+  episodic:
+    enabled: true
+    store_dir: data/trajectories
+    max_entries: 10000
+    ttl_days: 90
+
+  semantic:
+    enabled: true
+    store_dir: data/memory/semantic
+    consolidation_interval: 100   # episodes between consolidation
+
+  reflections:
+    enabled: true
+    store_dir: data/reflections
+    max_entries: 50000
+
+  skills:
+    enabled: true
+    store_dir: data/memory/skills
+    min_verification_count: 3
+
+  retrieval:
+    max_results: 10
+    min_confidence: 0.3
+    strategy: hybrid             # exact | semantic | hybrid
+    context_window_tokens: 2048

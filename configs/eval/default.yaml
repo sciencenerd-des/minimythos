@@ -1,0 +1,27 @@
+# Default Evaluation Configuration
+eval:
+  name: default_eval
+  seed: 42
+
+  benchmarks:
+    - type: coding
+      tasks_dir: data/raw/coding_tasks
+      timeout_per_task_seconds: 300
+      max_attempts: 5
+
+  metrics:
+    - task_success_rate
+    - test_pass_rate
+    - patch_size_mean
+    - attempts_to_success_mean
+    - no_progress_rate
+    - regression_count
+
+  report:
+    output_dir: data/artifacts/reports
+    format: json
+
+  comparison:
+    baseline_checkpoint: null
+    min_improvement: 0.01
+    no_regression_tolerance: 0.0

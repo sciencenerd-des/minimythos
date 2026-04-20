@@ -1,0 +1,17 @@
+research:
+  run_name: mythos_autoresearch
+  max_iterations: 6
+  dry_run: true
+  artifact_dir: data/artifacts/autoresearch
+  base_model_config: configs/model/mythos_3b_research.yaml
+  eval_config: configs/eval/interactive_generalization.yaml
+  selection_metric: task_success_rate
+  min_improvement: 0.005
+  plateau_patience: 2
+  max_candidates: 8
+  stop_on_no_gain: true
+  parameter_budget_b: 4.0
+  stage_sequence:
+    - pretrain
+    - sft
+    - rl_posttrain

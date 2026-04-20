@@ -1,0 +1,42 @@
+# Mythos Tiny — Minimal config for unit tests and smoke testing
+# ~50K parameters, runs in <1 second on CPU
+
+model:
+  name: mythos_tiny
+  device: auto
+  dtype: float32
+
+  mythos:
+    vocab_size: 256
+    dim: 64
+    n_heads: 4
+    n_kv_heads: 2
+    max_seq_len: 128
+    max_loop_iters: 2
+    prelude_layers: 1
+    coda_layers: 1
+    attn_type: gqa
+    n_experts: 4
+    n_shared_experts: 1
+    n_experts_per_tok: 2
+    expert_dim: 32
+    lora_rank: 4
+    act_threshold: 0.99
+    rope_theta: 10000.0
+
+  heads:
+    action:
+      enabled: false
+      num_actions: 10
+    value:
+      enabled: false
+    world_state:
+      enabled: false
+      latent_dim: 32
+    hypothesis:
+      enabled: false
+      num_hypotheses: 3
+    stop:
+      enabled: true
+    patch_score:
+      enabled: false

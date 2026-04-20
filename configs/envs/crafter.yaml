@@ -1,0 +1,7 @@
+env:
+  type: crafter
+  family: open_world
+  seed: 42
+  max_steps: 1000
+  reward: true
+  notes: Long-horizon skill acquisition, crafting dependencies, world-model pressure.
